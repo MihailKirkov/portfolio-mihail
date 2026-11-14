@@ -760,6 +760,14 @@ html[data-intro] [data-core-ready] .core-still {
     display: block;
   }
 }
+/* the boot intro runs through the agent's cursor queue, which marks the dock
+   active, but the intro is not an answer: the hidden dock does not lay out
+   its body and chips for it (they used to drop out of layout on the intro's
+   last frame, as the queue emptied) */
+html[data-intro] .dock .dock-body,
+html[data-intro] .dock .dock-chips {
+  display: none;
+}
 
 /* room for the dock below the last section; scrolls into view land above it */
 main {

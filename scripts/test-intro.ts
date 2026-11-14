@@ -211,7 +211,11 @@ async function record(
     // layout boxes only: offset* ignore transforms, so a rise or drop is not a reflow
     const boxes = () =>
       boxEls()
-        .map((el) => [el.offsetLeft, el.offsetTop, el.offsetWidth, el.offsetHeight].join(","))
+        .map((el) => {
+          const name =
+            el.dataset.introPart ?? el.dataset.introType ?? el.dataset.introTone ?? el.tagName;
+          return `${name}=${[el.offsetLeft, el.offsetTop, el.offsetWidth, el.offsetHeight].join(",")}`;
+        })
         .join("|");
     // stamped with the frame's own time (what Framer animates against), not
     // the moment the callback happens to run
@@ -471,7 +475,15 @@ function check(rec: Recording, label: string, vw: number, vh: number) {
   // stable targets: no layout box changes while the intro runs
   const during = samples.filter((s) => s.t >= start && s.t <= end);
   const changed = during.findIndex((s, i) => i > 0 && s.boxes !== during[i - 1].boxes);
-  expect(changed === -1, `layout changed at +${rel(during[changed]?.t ?? 0)}ms`);
+  const moved = (i: number) => {
+    const a = during[i - 1].boxes.split("|");
+    const b = during[i].boxes.split("|");
+    return b.flatMap((x, k) => (x === a[k] ? [] : [`${a[k] ?? "(none)"} -> ${x}`])).join("; ");
+  };
+  expect(
+    changed === -1,
+    `layout changed at +${rel(during[changed]?.t ?? 0)}ms${changed > 0 ? `: ${moved(changed)}` : ""}`
+  );
 
   expect(marks.hold === undefined && marks.ff === undefined, "fast-forward without a scroll");
   rec.final.forEach((f) => expect(false, `final state: ${f}`));
