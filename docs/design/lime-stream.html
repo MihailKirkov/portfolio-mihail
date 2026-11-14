@@ -1,0 +1,329 @@
+<title>Lime Stream Prototype</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: the real v3 page structure as quiet mock sections; one fixed canvas behind everything carries the stream. */
+:root {
+  --ground: #0a0b0d;
+  --panel: rgba(17, 19, 23, 0.72);
+  --hair: #23272e;
+  --border: #3a3f47;
+  --fg: #e8eaed;
+  --muted: #a3a9b3;
+  --accent: #c8f542;
+  --display: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  color-scheme: dark;
+}
+html, body { background: var(--ground); color: var(--fg); }
+body { font-family: var(--display); }
+#stream { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; display: block; pointer-events: none; }
+.page { position: relative; z-index: 1; }
+.bar { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; display: flex; justify-content: space-between; align-items: center; gap: 16px; padding-block: 14px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); background: rgba(10, 11, 13, 0.7); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-bottom: 1px solid var(--hair); font-family: var(--mono); font-size: 13px; }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--ground); }
+.brand { display: flex; align-items: center; gap: 12px; }
+.mk { border: 1px solid var(--border); padding: 6px 8px; }
+.nav { display: flex; gap: 22px; align-items: center; color: var(--muted); flex-wrap: wrap; }
+.cv { background: var(--accent); color: var(--ground); padding: 8px 14px; }
+section { min-height: 100vh; display: flex; align-items: center; padding-block: 96px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.wrap { width: 100%; max-width: 1180px; margin: 0 auto; }
+.eyebrow { font-family: var(--mono); font-size: 12px; letter-spacing: 0.12em; color: var(--muted); text-transform: uppercase; }
+h1 { font-size: clamp(44px, 7vw, 88px); line-height: 0.98; letter-spacing: -0.035em; margin: 14px 0 20px; text-wrap: balance; }
+h2 { font-size: clamp(36px, 5vw, 60px); letter-spacing: -0.03em; margin: 0 0 18px; text-wrap: balance; }
+p { color: var(--muted); font-size: 18px; line-height: 1.55; max-width: 34ch; margin: 0; }
+.glass { background: var(--panel); border: 1px solid var(--border); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); }
+.hero { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.8fr) minmax(0, 1fr); gap: 32px; align-items: center; }
+.core { width: 100%; max-width: 300px; aspect-ratio: 1; margin: 0 auto; }
+.chat { padding: 20px; display: flex; flex-direction: column; gap: 14px; font-size: 15px; min-width: 0; }
+.chat .row { display: flex; justify-content: space-between; font-family: var(--mono); font-size: 12px; color: var(--muted); border-bottom: 1px solid var(--hair); padding-bottom: 12px; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip { font-family: var(--mono); font-size: 12px; border: 1px solid var(--border); padding: 8px 10px; }
+.input { border: 1px solid var(--border); padding: 12px; color: var(--muted); }
+.projects { display: grid; grid-template-columns: 160px minmax(0, 1.4fr) minmax(0, 1fr); gap: 40px; align-items: center; }
+.rail { display: flex; flex-direction: column; gap: 16px; font-family: var(--mono); font-size: 13px; color: var(--muted); border-left: 1px solid var(--hair); padding-left: 16px; }
+.rail b { color: var(--fg); font-weight: 500; }
+.slab { aspect-ratio: 16 / 10; max-width: 100%; transform: perspective(1400px) rotateY(-12deg); padding: 18px; display: flex; flex-direction: column; gap: 10px; }
+.slab i { display: block; height: 10px; background: var(--hair); }
+.tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+.tag { font-family: var(--mono); font-size: 12px; border: 1px solid var(--border); padding: 5px 9px; }
+.center { text-align: center; display: flex; flex-direction: column; align-items: center; }
+.center p { max-width: 46ch; }
+.orbit { width: min(560px, 100%); }
+.journey { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); gap: 40px; align-items: center; }
+.gate { width: 100%; aspect-ratio: 4 / 3; max-width: 100%; }
+.email { font-size: clamp(24px, 4vw, 40px); border-bottom: 2px solid var(--accent); padding-bottom: 4px; margin: 18px 0 22px; }
+.btns { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; font-family: var(--mono); font-size: 13px; }
+.btns span { border: 1px solid var(--border); padding: 12px 16px; }
+.btns .p { background: var(--accent); color: var(--ground); border-color: var(--accent); }
+.controls { position: fixed; z-index: 6; left: calc(16px + env(safe-area-inset-left, 0px)); bottom: calc(16px + env(safe-area-inset-bottom, 0px)); padding: 12px 14px; display: flex; flex-direction: column; gap: 10px; font-family: var(--mono); font-size: 12px; color: var(--muted); }
+.controls label { display: flex; align-items: center; gap: 8px; cursor: pointer; }
+.controls input[type=range] { width: 120px; accent-color: var(--accent); }
+.controls input[type=checkbox] { accent-color: var(--accent); }
+.controls strong { color: var(--fg); font-weight: 500; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+@media (max-width: 900px) {
+  .hero, .projects, .journey { grid-template-columns: minmax(0, 1fr); }
+  .rail { flex-direction: row; flex-wrap: wrap; border-left: 0; padding-left: 0; }
+  .nav a:not(.cv) { display: none; }
+  .slab { transform: none; }
+}
+</style>
+
+<canvas id="stream" aria-hidden="true"></canvas>
+
+<div class="page">
+  <header class="bar">
+    <div class="brand"><span class="mk">MK</span><span>Mihail Kirkov</span></div>
+    <nav class="nav"><a>projects</a><a>stack</a><a>experience</a><a>contact</a><a class="cv">CV</a></nav>
+  </header>
+
+  <section data-k="hero">
+    <div class="wrap hero">
+      <div>
+        <div class="eyebrow">Full-stack developer · React/Next · Node · PHP · AI integration</div>
+        <h1>Don't browse. Ask, and watch it move.</h1>
+        <p>This site is operated by an agent I built. Tell it what you want to see and it drives the interface for you.</p>
+      </div>
+      <svg class="core" viewBox="-150 -150 300 300" aria-hidden="true">
+        <g fill="none" stroke="#5b616b" stroke-width="1">
+          <circle r="82"></circle><ellipse rx="82" ry="30"></ellipse><ellipse rx="82" ry="30" transform="rotate(60)"></ellipse><ellipse rx="82" ry="30" transform="rotate(120)"></ellipse><ellipse rx="30" ry="82"></ellipse>
+        </g>
+        <ellipse rx="128" ry="40" fill="none" stroke="#3a3f47" stroke-dasharray="4 6" transform="rotate(-25)"></ellipse>
+      </svg>
+      <div class="glass chat">
+        <div class="row"><span>ask-mihail</span><span>idle</span></div>
+        <div>Hi! I'm Mihail. Ask me anything, or pick one below.</div>
+        <div class="chips"><span class="chip">What's your stack?</span><span class="chip">Why should we hire you?</span><span class="chip">Tell me about a project</span></div>
+        <div class="input">type a question...</div>
+      </div>
+    </div>
+  </section>
+
+  <section data-k="projects">
+    <div class="wrap projects">
+      <div class="rail"><span>01 Job-CC</span><b>02 Lead-HQ</b><span>03 Ignis</span><span>04 Ignight</span><span>05 Izlei</span></div>
+      <div class="glass slab" aria-hidden="true"><i style="width:30%"></i><i style="width:70%"></i><i style="width:55%"></i><i style="width:80%;height:120px"></i></div>
+      <div>
+        <div class="eyebrow">02 / 05</div>
+        <h2>Lead-HQ</h2>
+        <p>Lead-management platform with scraping, enrichment and an AI grader that scores every lead.</p>
+        <div class="tags"><span class="tag">Next.js 15</span><span class="tag">Supabase</span><span class="tag">OpenAI</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section data-k="stack">
+    <div class="wrap center">
+      <h2>Stack</h2>
+      <svg class="orbit" viewBox="-300 -170 600 340" aria-hidden="true">
+        <g fill="none"><ellipse rx="280" ry="140" stroke="#23272e" stroke-dasharray="2 6"></ellipse><ellipse rx="195" ry="98" stroke="#3a3f47"></ellipse><ellipse rx="110" ry="55" stroke="#c8f542" stroke-opacity="0.5"></ellipse><circle r="46" stroke="#5b616b"></circle></g>
+        <g font-family="JetBrains Mono, monospace" font-size="13" fill="#e8eaed"><text x="-150" y="-40">React</text><text x="80" y="-52">Claude API</text><text x="-120" y="70">TypeScript</text><text x="70" y="80">Next.js</text></g>
+        <g font-family="JetBrains Mono, monospace" font-size="12" fill="#6f7682"><text x="-270" y="10">PHP</text><text x="200" y="20">Supabase</text><text x="-40" y="-120">Docker</text></g>
+      </svg>
+    </div>
+  </section>
+
+  <section data-k="experience">
+    <div class="wrap journey">
+      <div>
+        <div class="eyebrow">Sep 2025</div>
+        <h2>GuTeS-SET</h2>
+        <p>Two production ERM systems, a new React/TypeScript UI and a real-time Node.js event server.</p>
+      </div>
+      <svg class="gate" viewBox="0 0 400 300" aria-hidden="true">
+        <g fill="none"><rect x="20" y="20" width="360" height="260" stroke="#23272e"></rect><rect x="100" y="70" width="200" height="150" stroke="#c8f542"></rect><rect x="160" y="110" width="80" height="60" stroke="#3a3f47"></rect><rect x="185" y="128" width="30" height="22" stroke="#23272e"></rect></g>
+      </svg>
+    </div>
+  </section>
+
+  <section data-k="contact">
+    <div class="wrap center">
+      <svg class="core" style="max-width:220px" viewBox="-150 -150 300 300" aria-hidden="true">
+        <g fill="none" stroke="#5b616b"><circle r="82"></circle><ellipse rx="82" ry="30"></ellipse><ellipse rx="82" ry="30" transform="rotate(60)"></ellipse><ellipse rx="82" ry="30" transform="rotate(120)"></ellipse></g>
+        <circle r="120" fill="none" stroke="#c8f542" stroke-opacity="0.15" stroke-width="14"></circle>
+      </svg>
+      <h2>[Your closing line]</h2>
+      <div class="email">[your email]</div>
+      <div class="btns"><span class="p">CV</span><span>GitHub</span><span>LinkedIn</span></div>
+    </div>
+  </section>
+</div>
+
+<div class="glass controls">
+  <strong>Lime stream</strong>
+  <label for="s-on"><input type="checkbox" id="s-on" checked> show stream</label>
+  <label for="s-int">intensity <input type="range" id="s-int" min="0.15" max="1.2" step="0.05" value="0.5"></label>
+  <label for="s-lime"><input type="checkbox" id="s-lime"> lime only (no blue edges)</label>
+</div>
+
+<script>
+(() => {
+  const cv = document.getElementById('stream');
+  const ctx = cv.getContext('2d');
+  const onEl = document.getElementById('s-on');
+  const intEl = document.getElementById('s-int');
+  const limeEl = document.getElementById('s-lime');
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // Per-section shape of the stream: cubic spine in viewport units, ribbon width, pinch point, mirrored twin.
+  const KF = {
+    hero:       { p: [[-0.15, 1.05], [0.30, 0.80], [0.52, 0.30], [1.15, -0.10]], w: 0.42, pinch: 0.48, min: 0.05, mirror: 0 },
+    projects:   { p: [[-0.15, 0.15], [0.35, 0.05], [0.58, 0.95], [1.15, 0.72]], w: 0.36, pinch: 0.55, min: 0.05, mirror: 0 },
+    stack:      { p: [[-0.15, 0.88], [0.22, -0.20], [0.78, -0.20], [1.15, 0.92]], w: 0.30, pinch: 0.50, min: 0.08, mirror: 0 },
+    experience: { p: [[0.20, 1.15], [0.42, 0.78], [0.66, 0.42], [0.80, -0.15]], w: 0.26, pinch: 0.62, min: 0.05, mirror: 0 },
+    contact:    { p: [[-0.15, 1.05], [0.12, 0.70], [0.34, 0.36], [0.50, 0.30]], w: 0.55, pinch: 1.00, min: 0.00, mirror: 1 }
+  };
+  const sections = [...document.querySelectorAll('section[data-k]')];
+  const clone = (k) => JSON.parse(JSON.stringify(k));
+  const lerp = (a, b, f) => a + (b - a) * f;
+  const mix = (A, B, f) => ({
+    p: A.p.map((pt, i) => [lerp(pt[0], B.p[i][0], f), lerp(pt[1], B.p[i][1], f)]),
+    w: lerp(A.w, B.w, f), pinch: lerp(A.pinch, B.pinch, f), min: lerp(A.min, B.min, f), mirror: lerp(A.mirror, B.mirror, f)
+  });
+  let cur = clone(KF.hero);
+
+  function target() {
+    const c = scrollY + innerHeight / 2;
+    const centers = sections.map(s => s.offsetTop + s.offsetHeight / 2);
+    if (c <= centers[0]) return KF[sections[0].dataset.k];
+    for (let i = 0; i < centers.length - 1; i++) {
+      if (c < centers[i + 1]) {
+        let f = (c - centers[i]) / (centers[i + 1] - centers[i]);
+        f = f * f * (3 - 2 * f);
+        return mix(KF[sections[i].dataset.k], KF[sections[i + 1].dataset.k], f);
+      }
+    }
+    return KF[sections[sections.length - 1].dataset.k];
+  }
+
+  // Milky-way stream: a soft low-res haze layer, a dense silk layer of fibres, and star dust.
+  let W = 0, H = 0, dpr = 1;
+  const fibres = [], hazeF = [], dust = [];
+  const hc = document.createElement('canvas'), hctx = hc.getContext('2d');
+  const HS = 0.22; // haze resolution scale
+  const canFilter = 'filter' in ctx;
+  function gauss() { let u = 0, v = 0; while (!u) u = Math.random(); while (!v) v = Math.random(); return Math.sqrt(-2 * Math.log(u)) * Math.cos(6.283 * v); }
+  function gclamp(s) { return Math.max(-1.15, Math.min(1.15, gauss() * s)); }
+  function build() {
+    fibres.length = 0; hazeF.length = 0; dust.length = 0;
+    const small = innerWidth < 700;
+    const N = small ? 120 : 260;
+    for (let i = 0; i < N; i++) fibres.push({ o: gclamp(0.42), ph: Math.random() * 6.28, fr: 0.5 + Math.random() * 1.1, sp: 0.15 + Math.random() * 0.35, amp: Math.random() * 0.012, w: 0.6 + Math.random() * 1.1 });
+    for (let i = 0; i < (small ? 24 : 46); i++) hazeF.push({ o: gclamp(0.4), ph: Math.random() * 6.28, fr: 0.4 + Math.random() * 0.8, sp: 0.1 + Math.random() * 0.25, amp: Math.random() * 0.01 });
+    for (let i = 0; i < (small ? 160 : 420); i++) dust.push({ f: { o: gclamp(0.5), ph: Math.random() * 6.28, fr: 0.5 + Math.random(), sp: 0.2, amp: 0.01 }, t: Math.random(), v: 0.004 + Math.random() * 0.02, s: 0.5 + Math.random() * Math.random() * 2.2, tw: Math.random() * 6.28 });
+  }
+  function resize() {
+    dpr = Math.min(devicePixelRatio || 1, 1.5);
+    W = innerWidth; H = innerHeight;
+    cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    hc.width = Math.max(1, Math.round(W * HS)); hc.height = Math.max(1, Math.round(H * HS));
+    build();
+  }
+
+  function bez(P, t) {
+    const u = 1 - t, a = u * u * u, b = 3 * u * u * t, c = 3 * u * t * t, d = t * t * t;
+    return [(a * P[0][0] + b * P[1][0] + c * P[2][0] + d * P[3][0]) * W, (a * P[0][1] + b * P[1][1] + c * P[2][1] + d * P[3][1]) * H];
+  }
+  function dbez(P, t) {
+    const u = 1 - t;
+    const x = 3 * u * u * (P[1][0] - P[0][0]) + 6 * u * t * (P[2][0] - P[1][0]) + 3 * t * t * (P[3][0] - P[2][0]);
+    const y = 3 * u * u * (P[1][1] - P[0][1]) + 6 * u * t * (P[2][1] - P[1][1]) + 3 * t * t * (P[3][1] - P[2][1]);
+    return [x * W, y * H];
+  }
+  function point(P, f, t, time, turb, flip) {
+    let [x, y] = bez(P, t);
+    const [dx, dy] = dbez(P, t);
+    const len = Math.hypot(dx, dy) || 1;
+    const nx = -dy / len, ny = dx / len;
+    const S = Math.min(W, H) * 1.15;
+    const prof = cur.min + (1 - cur.min) * Math.min(1, Math.pow(Math.abs(t - cur.pinch) * 2, 1.4));
+    const wid = cur.w * S * prof;
+    const twist = 0.7 + 0.3 * Math.cos(t * 1.6 - time * 0.18 + f.o * 0.7);
+    const wave = Math.sin(t * f.fr * 6.28 + time * f.sp + f.ph) * (f.amp + turb * 0.02) * S;
+    const off = wid * f.o * twist + wave;
+    x += nx * off; y += ny * off;
+    if (flip) x = W - x;
+    return [x, y];
+  }
+
+  let time = 0, last = performance.now(), lastY = scrollY, vel = 0, running = true;
+  function frame(now) {
+    const dt = Math.min(0.05, (now - last) / 1000); last = now;
+    const k = 1 - Math.pow(1 - 0.06, dt * 60);
+    cur = mix(cur, target(), k);
+    const dy = scrollY - lastY; lastY = scrollY;
+    vel = lerp(vel, dt > 0 ? dy / dt : 0, 0.15);
+    const turb = Math.min(1, Math.abs(vel) / 2500);
+    if (!reduce) time += dt * (1 + turb * 2.5);
+    draw(turb, dt);
+    if (running && !reduce) requestAnimationFrame(frame);
+  }
+
+  // Colour across the ribbon: creamy white core, lime body, cool blue at the edges.
+  function tint(o, a, limeOnly) {
+    const e = Math.min(1, Math.abs(o));
+    if (e < 0.22) return `rgba(242,255,205,${a})`;
+    if (e < 0.6 || limeOnly) return `rgba(200,245,66,${a})`;
+    return `rgba(120,190,235,${a * 0.85})`;
+  }
+
+  function ribbon(intensity, turb, flip, am) {
+    const limeOnly = limeEl.checked;
+    // 1. haze, drawn thick at low resolution, then scaled up and blurred: the creamy glow.
+    hctx.setTransform(HS, 0, 0, HS, 0, 0);
+    hctx.clearRect(0, 0, W, H);
+    hctx.globalCompositeOperation = 'lighter';
+    hctx.lineCap = 'round';
+    for (const f of hazeF) {
+      const c = 1 - Math.min(1, Math.abs(f.o));
+      hctx.strokeStyle = tint(f.o, (0.05 + 0.1 * c) * intensity * am, limeOnly);
+      hctx.lineWidth = 26 + 30 * c;
+      hctx.beginPath();
+      for (let s = 0; s <= 28; s++) { const [x, y] = point(cur.p, f, s / 28, time, turb, flip); s ? hctx.lineTo(x, y) : hctx.moveTo(x, y); }
+      hctx.stroke();
+    }
+    if (canFilter) ctx.filter = 'blur(10px)';
+    ctx.drawImage(hc, 0, 0, W, H);
+    if (canFilter) ctx.filter = 'none';
+    // 2. silk: many fine, faint fibres, dense in the middle.
+    for (const f of fibres) {
+      const c = 1 - Math.min(1, Math.abs(f.o));
+      ctx.lineWidth = f.w;
+      ctx.strokeStyle = tint(f.o, (0.012 + 0.07 * c * c) * intensity * am, limeOnly);
+      ctx.beginPath();
+      for (let s = 0; s <= 48; s++) { const [x, y] = point(cur.p, f, s / 48, time, turb, flip); s ? ctx.lineTo(x, y) : ctx.moveTo(x, y); }
+      ctx.stroke();
+    }
+    // 3. star dust drifting through the band.
+    for (const d of dust) {
+      const [x, y] = point(cur.p, d.f, d.t, time, turb, flip);
+      const tw = 0.35 + 0.65 * Math.abs(Math.sin(time * 1.2 + d.tw));
+      ctx.fillStyle = tint(d.f.o * 0.6, 0.55 * tw * intensity * am, limeOnly);
+      ctx.beginPath(); ctx.arc(x, y, d.s, 0, 6.283); ctx.fill();
+    }
+  }
+
+  function draw(turb, dt) {
+    ctx.clearRect(0, 0, W, H);
+    if (!onEl.checked) return;
+    if (!reduce) for (const d of dust) { d.t += d.v * dt * (1 + turb * 2); if (d.t > 1) d.t -= 1; }
+    const intensity = parseFloat(intEl.value);
+    ctx.globalCompositeOperation = 'lighter';
+    ribbon(intensity, turb, false, 1);
+    if (cur.mirror > 0.02) ribbon(intensity, turb, true, cur.mirror);
+    ctx.globalCompositeOperation = 'source-over';
+  }
+
+  resize();
+  addEventListener('resize', resize);
+  document.addEventListener('visibilitychange', () => {
+    running = !document.hidden;
+    if (running && !reduce) { last = performance.now(); requestAnimationFrame(frame); }
+  });
+  const redraw = () => { if (reduce) { cur = clone(target()); draw(0, 0); } };
+  if (reduce) { addEventListener('scroll', redraw, { passive: true }); redraw(); }
+  [onEl, intEl, limeEl].forEach(el => el.addEventListener('input', redraw));
+  requestAnimationFrame(frame);
+})();
+</script>

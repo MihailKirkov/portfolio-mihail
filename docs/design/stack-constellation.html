@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Constellation - Stack</title>
+</head>
+<body>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#e8eaed}a:hover{color:#c8f542}
+</style>
+<div style="width: 1440px; height: 900px; box-sizing: border-box; position: relative; overflow: hidden; background: #0a0b0d; color: #e8eaed; font-family: 'Space Grotesk', system-ui, sans-serif">
+
+<svg aria-hidden="true" width="1440" height="900" viewBox="0 0 1440 900" style="position: absolute; left: 0; top: 0">
+<defs><radialGradient id="cc" cx="40%" cy="35%" r="70%"><stop offset="0" stop-color="#f4ffd0"></stop><stop offset="0.4" stop-color="#c8f542"></stop><stop offset="1" stop-color="#27310a"></stop></radialGradient></defs>
+<g fill="none" transform="translate(640 480)">
+<ellipse rx="360" ry="150" stroke="#1c1f24" stroke-dasharray="2 6"></ellipse>
+<ellipse rx="250" ry="104" stroke="#2a2e35"></ellipse>
+<ellipse rx="140" ry="58" stroke="#c8f542" stroke-opacity="0.45"></ellipse>
+</g>
+<!-- connection lines from hovered skill to projects -->
+<g stroke="#c8f542" stroke-width="1.2" fill="none">
+<path d="M 768 446 C 900 360, 1000 300, 1060 292"></path>
+<path d="M 768 446 C 920 420, 1000 380, 1060 368"></path>
+</g>
+<circle cx="640" cy="480" r="46" fill="url(#cc)"></circle>
+<ellipse cx="640" cy="480" rx="70" ry="18" fill="none" stroke="#c8f542" stroke-opacity="0.7" transform="rotate(-18 640 480)"></ellipse>
+</svg>
+
+<!-- daily ring (bright) -->
+<div style="position: absolute; left: 0; top: 0; font-family: 'JetBrains Mono', monospace; font-size: 14px">
+<span style="position: absolute; left: 512px; top: 428px; color: #e8eaed">React</span>
+<span style="position: absolute; left: 720px; top: 436px; background: #c8f542; color: #0a0b0d; padding: 3px 8px; font-weight: 500">Claude API</span>
+<span style="position: absolute; left: 520px; top: 520px; color: #e8eaed">TypeScript</span>
+<span style="position: absolute; left: 700px; top: 528px; color: #e8eaed">Next.js</span>
+<span style="position: absolute; left: 610px; top: 410px; color: #e8eaed">Node.js</span>
+</div>
+<!-- shipped-with ring (mid) -->
+<div style="position: absolute; left: 0; top: 0; font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #a3a9b3">
+<span style="position: absolute; left: 400px; top: 448px">PHP</span>
+<span style="position: absolute; left: 860px; top: 470px">Supabase</span>
+<span style="position: absolute; left: 470px; top: 384px">Tailwind</span>
+<span style="position: absolute; left: 790px; top: 384px">PostgreSQL</span>
+<span style="position: absolute; left: 450px; top: 566px">Docker</span>
+<span style="position: absolute; left: 780px; top: 570px">Three.js</span>
+<span style="position: absolute; left: 620px; top: 590px">MySQL</span>
+</div>
+<!-- familiar ring (dim, far) -->
+<div style="position: absolute; left: 0; top: 0; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #4b5059">
+<span style="position: absolute; left: 290px; top: 470px">Python</span>
+<span style="position: absolute; left: 960px; top: 500px">Prisma</span>
+<span style="position: absolute; left: 380px; top: 350px">Express</span>
+<span style="position: absolute; left: 880px; top: 610px">MariaDB</span>
+<span style="position: absolute; left: 340px; top: 600px">Linux</span>
+</div>
+
+<!-- ring legend -->
+<div style="position: absolute; left: 72px; top: 150px; display: flex; flex-direction: column; gap: 10px">
+<div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.14em; color: #a3a9b3">STACK</div>
+<h2 style="margin: 0; font-size: 56px; line-height: 1; letter-spacing: -0.03em">Orbiting the core</h2>
+<div style="display: flex; flex-direction: column; gap: 6px; margin-top: 10px; font-family: 'JetBrains Mono', monospace; font-size: 12px">
+<span style="color: #c8f542">● inner orbit - daily</span><span style="color: #a3a9b3">● middle - shipped with</span><span style="color: #4b5059">● outer - familiar</span>
+</div>
+</div>
+
+<!-- projects that light up -->
+<div style="position: absolute; left: 1064px; top: 270px; display: flex; flex-direction: column; gap: 52px">
+<div style="border: 1px solid #c8f542; padding: 10px 14px; width: 240px; background: #111317"><div style="font-size: 18px; font-weight: 700">Job-CC</div><div style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #a3a9b3">scores listings with Claude</div></div>
+<div style="border: 1px solid #c8f542; padding: 10px 14px; width: 240px; background: #111317"><div style="font-size: 18px; font-weight: 700">[PROJECT]</div><div style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #a3a9b3">where else it shipped</div></div>
+</div>
+
+<div style="position: absolute; left: 72px; bottom: 40px; font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.12em; color: #6f7682">ORBITS DRIFT WITH SCROLL · HOVER A SKILL TO WIRE IT TO THE PROJECTS THAT USED IT · AGENT CAN DO THE SAME</div>
+</div>
+</body>
+</html>
