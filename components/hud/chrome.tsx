@@ -38,11 +38,8 @@ export function DeckChrome({ content }: { content: Content }) {
         }}
       >
         <span className="mpill" style={{ margin: 0 }}>
-          2+ yrs experience
+          nearly 3 yrs experience
         </span>
-        {/* <span className="mpill" style={{ margin: 0 }}>
-          available aug 2026
-        </span> */}
         <span className="mpill" style={{ margin: 0 }}>
           eu citizen · bulgarian national
         </span>
@@ -88,7 +85,7 @@ export function DeckChrome({ content }: { content: Content }) {
       <div className="read" style={{ left: 0, top: 480, width: 240 }}>
         <div className="head">status</div>
         <div>
-          <span className="on1">●</span> available aug 2026
+          <span className="on1">●</span> full-stack dev @ zuid
         </div>
       </div>
 
@@ -222,17 +219,17 @@ export function VisorChrome({ content }: { content: Content }) {
       />
 
       <div className="read" style={{ top: 72, left: 32 }}>
-        <div className="on1">● available</div>
+        <div className="on1">● @ zuid, tilburg</div>
         {/* <div>
           sys ▮▮▮▮▮ <b>100%</b>
         </div> */}
         <div>
-          exp <b>2+ yrs</b>
+          exp <b>nearly 3 yrs</b>
         </div>
       </div>
       <div className="read" style={{ top: 72, right: 32, textAlign: "right" }}>
         <div>
-          available <b>aug 2026</b>
+          based <b>netherlands</b>
         </div>
         <div>eu citizen</div>
       </div>
@@ -302,8 +299,8 @@ export function ReactorChrome() {
   return (
     <>
       <div className="read" style={{ top: 58, left: 6 }}>
-        <div className="on1">● available aug 2026</div>
-        <div>2+ yrs production</div>
+        <div className="on1">● full-stack @ zuid</div>
+        <div>nearly 3 yrs production</div>
         <div>React · Node · PHP</div>
       </div>
       <div className="read" style={{ top: 58, right: 6, textAlign: "right" }}>

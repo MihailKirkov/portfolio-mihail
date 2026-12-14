@@ -44,7 +44,7 @@ export function MobileView({
       <div className="mwrap">
         {showNote && (
           <div className="mnote" role="note">
-            <span>Lite view — open on desktop for the full cockpit.</span>
+            <span>Lite view - open on desktop for the full cockpit.</span>
             <button
               className="mnote-x"
               onClick={dismissNote}
@@ -56,8 +56,8 @@ export function MobileView({
         )}
         <h1 className="mhead">{profile.name}</h1>
         <p className="msub">{profile.title.toLowerCase()}</p>
-        <span className="mpill">2+ yrs production</span>
-        <span className="mpill">available aug 2026</span>
+        <span className="mpill">nearly 3 yrs production</span>
+        <span className="mpill">netherlands</span>
         <span className="mpill">eu citizen</span>
 
         <div className="mlist">

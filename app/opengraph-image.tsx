@@ -2,7 +2,7 @@ import { ImageResponse } from "next/og";
 
 // Cold-blue HUD social card, reused for Open Graph and Twitter.
 export const alt =
-  "Mihail Kirkov — Full-stack developer · AI integration";
+  "Mihail Kirkov - Full-stack developer · AI integration";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -42,9 +42,9 @@ function Bracket({
 
 export default function Image() {
   const pills = [
-    "2+ yrs production",
+    "nearly 3 yrs production",
+    "ZUID · Tilburg",
     "EU citizen",
-    "available Aug 2026",
   ];
 
   return new ImageResponse(

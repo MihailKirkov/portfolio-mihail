@@ -2,9 +2,6 @@
 
 > An interactive, cockpit-style portfolio for a full-stack developer. Three switchable HUD layouts, a central reactor core that tilts to your cursor, and an **AI agent I built** that answers questions about me in real time.
 
-**🔗 Live:** https://portfolio-mihail.vercel.app/
-
-[![Live](https://img.shields.io/badge/live-portfolio--mihail.vercel.app-4aa3e0)](https://portfolio-mihail.vercel.app/)
 ![Next.js](https://img.shields.io/badge/Next.js-15-000)
 ![TypeScript](https://img.shields.io/badge/TypeScript-3178c6)
 ![Tailwind](https://img.shields.io/badge/Tailwind-06b6d4)
@@ -14,7 +11,7 @@
 
 ## What this is
 
-I'm **Mihail Kirkov** - a full-stack developer (React/Next · Node · PHP) with hands-on AI-integration experience and 2+ years in production. **EU citizen** (no sponsorship required) and **available from August 2026**.
+I'm **Mihail Kirkov** - a full-stack developer at ZUID in Tilburg, with nearly 3 years of production experience. I ship AI integration in production (Claude API, RAG, tool use, MCP, LLM extraction), build real-time systems, and own features end to end. Based in the Netherlands, **EU citizen** (no sponsorship needed).
 
 This site is my portfolio, built to do more than list a CV: it's a single-screen "spaceship cockpit" interface where each section opens as a hologram, and a built-in AI agent (grounded on my CV) lets a recruiter just *ask* - "what's your stack?", "why hire you?", "tell me about a project" - and get an instant answer. It's also, deliberately, a working demonstration of the frontend + AI-integration skills it describes.
 
@@ -57,7 +54,7 @@ This site is my portfolio, built to do more than list a CV: it's a single-screen
 - **Animation:** Framer Motion (mode morph), CSS keyframes
 - **AI:** Claude API (Haiku) via a serverless route
 - **Charts:** hand-rolled SVG (radar, gauges, dials) - no charting library
-- **Hosting:** Vercel (static SSG + serverless function for chat)
+- **Hosting:** Netlify (static SSG + serverless function for chat)
 
 ## Architecture notes
 
@@ -80,7 +77,7 @@ npm run dev
 
 ```bash
 ANTHROPIC_API_KEY=        # server-only - enables the live "ask anything" chat
-NEXT_PUBLIC_SITE_URL=     # e.g. https://portfolio-mihail.vercel.app (for OG/canonical)
+NEXT_PUBLIC_SITE_URL=     # the deployed site URL (for OG/canonical)
 ```
 
 The site builds and runs without these - the canned suggestion answers work offline, and `NEXT_PUBLIC_SITE_URL` only affects metadata. `ANTHROPIC_API_KEY` is only needed for free-typed chat questions.
@@ -92,9 +89,8 @@ Editing content: everything (profile, experience, projects, certs, timeline, ski
 - **Email:** mihailkirkov04@gmail.com
 - **LinkedIn:** https://www.linkedin.com/in/mihail-kirkov-b65b36262/
 - **GitHub:** https://github.com/MihailKirkov
-- **Portfolio:** https://portfolio-mihail.vercel.app/
 
-EU citizen - no visa, work permit, or sponsorship required. Open to on-site, hybrid, and remote-EU roles. Available from August 2026.
+Based in the Netherlands (Tilburg / Eindhoven). EU citizen - no visa, work permit, or sponsorship needed.
 
 ---
 

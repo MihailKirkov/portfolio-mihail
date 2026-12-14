@@ -17,12 +17,12 @@ const shareTechMono = Share_Tech_Mono({
   display: "swap",
 });
 
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? process.env.URL ?? "http://localhost:3000";
 
 const title =
-  "Mihail Kirkov — Full-Stack Developer (React/Next · Node · PHP · AI)";
+  "Mihail Kirkov - Full-Stack Developer · AI Integration (React/Next · Node · PHP)";
 const description =
-  "Full-stack developer with 2+ years production experience and hands-on AI integration. React/Next, Node/PHP, and Claude-powered apps. EU citizen, available August 2026.";
+  "Full-stack developer at ZUID, Tilburg, with nearly 3 years of production experience. AI integration in production (Claude API, RAG, tool use, MCP), real-time systems, and features owned end to end. Based in the Netherlands, EU citizen.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),

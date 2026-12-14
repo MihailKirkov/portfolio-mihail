@@ -16,11 +16,11 @@ interface Msg {
 // the visitor free-types go to /api/chat. Keys must match config.suggestions.
 const CANNED: Record<string, string> = {
   "What's your stack?":
-    "Frontend is React / Next.js / TypeScript; backend is Node.js, PHP and Python; plus real AI integration — Claude API, RAG, tool use and agents. Full-stack, shipped end to end.",
+    "React / Next.js / TypeScript on the frontend, Node.js, PHP and Python on the backend, plus AI integration in production - Claude API, RAG, tool use, MCP and LLM extraction. I also write C# and C++ (5 years of competitive programming in C++).",
   "Why should we hire you?":
-    "I ship AI features end to end, not just demos. EU citizen, so zero sponsorship friction, and available from August 2026. A fast, low-risk hire who already builds in production.",
+    "Nearly 3 years in production, and I own features end to end, from idea to production. I ship AI integration (Claude API, RAG, tool use, MCP) and real-time systems, like a Node.js event server that syncs live state across users. EU citizen, no sponsorship needed.",
   "Tell me about a project":
-    "Lead-HQ — a lead-management platform I built solo: Next.js 15 + Supabase, Apify for Google-Maps scraping, and an AI grader that scores every lead automatically. End-to-end, from scrape to scored pipeline.",
+    "Lead-HQ - a lead-management platform I built solo: Next.js 15 + Supabase, Apify for Google-Maps scraping, and an AI grader that scores every lead automatically. End-to-end, from scrape to scored pipeline.",
 };
 
 // Faint ambient statuses the idle agent slowly cycles through, so the empty
@@ -147,7 +147,7 @@ export function Terminal({ config }: { config: TerminalConfig }) {
         const next = [...prev];
         next[next.length - 1] = {
           role: "assistant",
-          text: "Connection dropped — try again in a moment, or reach me by email.",
+          text: "Connection dropped - try again in a moment, or reach me by email.",
           pending: false,
         };
         return next;
@@ -224,7 +224,7 @@ export function Terminal({ config }: { config: TerminalConfig }) {
         </span>
       </div>
       <p className="tt-caption">
-        an AI agent I built — <b>Claude API + RAG</b>. Ask anything.
+        an AI agent I built - <b>Claude API + RAG</b>. Ask anything.
       </p>
       <div className="log" ref={logRef} aria-live="polite">
         {messages.map((m, i) => (

@@ -57,8 +57,8 @@ export function buildSections(content: Content): Section[] {
         <div>
           <p style={{ marginTop: 0 }}>{profile.pitch}</p>
           <p>
-            <B>AI integration:</B> hands-on — Claude API, RAG, tool use and
-            agents, shipped in production (not demos).
+            <B>AI integration:</B> in production - Claude API, RAG, tool use,
+            MCP and LLM extraction, shipped end to end (not demos).
           </p>
           <p>
             <B>Status:</B> {profile.availability}
@@ -78,7 +78,7 @@ export function buildSections(content: Content): Section[] {
     {
       key: "experience",
       label: "experience",
-      sub: "gutes-set",
+      sub: "zuid · gutes-set",
       title: "Experience",
       body: (
         <div>
@@ -86,10 +86,10 @@ export function buildSections(content: Content): Section[] {
             <div key={e.id} style={{ marginBottom: 14 }}>
               <div>
                 <B>
-                  {e.company} — {e.role}
+                  {e.company} - {e.role}
                 </B>{" "}
                 <span style={{ color: "var(--dim)" }}>
-                  ({e.start}–{e.end})
+                  ({e.start} - {e.end})
                 </span>
               </div>
               <ul style={{ margin: "6px 0 0", paddingLeft: 18 }}>
@@ -163,7 +163,7 @@ export function buildSections(content: Content): Section[] {
           <ul style={{ margin: "0 0 12px", paddingLeft: 18, listStyleType: "circle" }}>
             {certifications.map((c) => (
               <li key={c.id}>
-                {c.name} — {c.issuer} ({c.date})
+                {c.name} - {c.issuer} ({c.date})
                 {c.note ? ` · ${c.note}` : ""}
               </li>
             ))}
@@ -174,13 +174,13 @@ export function buildSections(content: Content): Section[] {
           <ul style={{ margin: "0 0 12px", paddingLeft: 18, listStyleType: "circle" }}>
             {education.map((ed) => (
               <li key={ed.id}>
-                {ed.institution} — {ed.focus}. {ed.credential_line} ({ed.period}
+                {ed.institution} - {ed.focus}. {ed.credential_line} ({ed.period}
                 )
               </li>
             ))}
           </ul>
           <p style={{ margin: 0 }}>
-            <B>Competitive</B> — {competitive.lines.join(" ")}
+            <B>Competitive</B> - {competitive.lines.join(" ")}
           </p>
         </div>
       ),
